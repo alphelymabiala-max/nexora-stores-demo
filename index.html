@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA STORES</title>
+<meta name="claude:search" content="Prototype de NEXORA STORES, une plateforme SaaS pour créer sa boutique en ligne. On y parcourt la page d’accueil, un assistant de création en trois étapes, un tableau de bord vendeur (produits, commandes, personnalisation) et une boutique publique dont les commandes s’envoient sur WhatsApp. Design clair aux accents bleus et violets, tableau de bord à barre latérale marine.">
+<style>
+:root{--bg:#F5F7FB;--card:#fff;--ink:#101828;--mut:#667085;--line:#E4E7EC;--pri:#2563EB;--vio:#7C3AED;--wa:#25D366;--nav:#0A1236;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#162033;--ink:#F2F4F7;--mut:#98A2B3;--line:#26324A;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;background-color:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.wa{background:var(--wa);color:#06260f}.btn.v{background:var(--pri)}
+.btn.s{padding:7px 12px;font-size:13px;border-radius:9px}.btn.d{background:#D92D20}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+label{display:block;font-size:13px;font-weight:600;margin-top:12px}
+h1,h2,h3{line-height:1.2}.mut{color:var(--mut)}
+.hdr{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink);padding:12px 0;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hdr .w{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;line-height:1;color:var(--ink)}.logo small{display:block;font-size:11px;letter-spacing:2.5px;color:var(--pri);font-weight:800;margin-top:3px}.logo svg{color:var(--pri)}
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 14%,var(--bg)),var(--bg));padding:44px 0 30px}.hero .w{display:grid;gap:30px;align-items:center;grid-template-columns:1fr}@media(min-width:820px){.hero .w{grid-template-columns:1.1fr 1fr}}.hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:-.5px}.hero h1 em{display:block;font-style:normal;color:var(--pri)}.hero h1 u{display:block;text-decoration:none;color:var(--vio)}.hero h1 u::after{content:"";display:block;height:4px;width:55%;border-radius:4px;background:var(--vio);margin-top:6px}.hero p{max-width:480px;margin:16px 0 22px;color:var(--mut);font-size:17px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(37,99,235,.18);overflow:hidden;position:relative}.mock .b2{display:flex;gap:6px;padding:10px 14px;background:var(--bg)}.mock .b2 i{width:9px;height:9px;border-radius:50%;background:#D0D5DD}.mock .bn{margin:12px;border-radius:14px;padding:26px 18px;color:#fff;background:linear-gradient(120deg,#1D2B6B,#7C3AED)}.mock .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 56px}.mock .tl i{aspect-ratio:1;border-radius:10px;background:color-mix(in srgb,var(--pri) 14%,var(--card))}.wab{position:absolute;right:12px;bottom:12px;background:var(--wa);color:#06260f;font-weight:700;border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;background:color-mix(in srgb,var(--pri) 8%,var(--card));border-radius:18px;padding:14px;margin-top:6px}.strip>div{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}.strip b{display:block;font-size:14px;color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+section.s{padding:44px 0}section.s h2{font-size:26px;margin-bottom:18px;text-align:center}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#2563EB1a;color:var(--pri);margin-bottom:10px}.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#2563EB22;color:var(--pri)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+.price{font-size:30px;font-weight:800}
+.ob{min-height:100vh;display:grid;place-items:center;padding:18px}.ob .card{width:100%;max-width:480px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--vio));transition:.3s}
+.row{display:flex;gap:10px;margin-top:18px}.row>*{flex:1}
+.app{display:flex;min-height:100vh}
+.side{width:230px;background:var(--nav);color:#CBD5E1;padding:18px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;position:relative}.side a:hover{background:#ffffff0f;color:#fff}.side a.on{background:var(--pri);color:#fff}
+.main{flex:1;padding:20px;min-width:0;padding-bottom:90px}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi b{font-size:26px;display:block}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}.chart div{flex:1;background:linear-gradient(var(--vio),var(--pri));border-radius:8px 8px 0 0;min-height:3px;position:relative}
+.chart span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.em{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--mut);flex-shrink:0}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+.pg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pg .card{padding:12px;cursor:pointer}.pg .em{width:100%;height:110px;font-size:50px}
+.ban{padding:34px 18px;color:#fff;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--vio));color:#fff;display:grid;place-items:center;font-weight:700}.kpi .card{display:flex;gap:12px;align-items:center}.kic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.plan{margin-top:auto;border-radius:16px;padding:14px;background:linear-gradient(135deg,#4F2BD9,#2B2FA8);color:#fff;font-size:13px}.plan b{display:block;font-size:15px}.plan .btn{margin-top:10px;width:100%;background:#fff;color:#4F2BD9}
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.pcd{padding:0!important;overflow:hidden}.pimg{height:130px;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;position:relative}.bdg{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;color:#fff;background:#16A34A}.bdg.r{background:#EF4444}.bdg.o{background:#F59E0B}.pbody{padding:12px}.pacts{display:flex;gap:6px;margin-top:10px}.pacts .btn:first-child{flex:1}.stk{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#DCFCE7;color:#15803D}.stk.r{background:#FEE2E2;color:#B91C1C}
+.modal{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal>.card{width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:14}
+@media(max-width:760px){
+.side{position:fixed;bottom:0;left:0;right:0;width:auto;flex-direction:row;overflow-x:auto;z-index:10;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:2px}
+.side .logo,.side .plan{display:none}.side a{flex:1;flex-direction:column;gap:3px;font-size:11px;padding:6px 8px;text-align:center;white-space:nowrap}.side a.on{background:none;color:#A78BFA}.side a.on::before{display:none}.main{padding:14px;padding-bottom:90px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',brush:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/>',check:'<path d="M5 12l5 5L20 7"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.5a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 2-1.5L21 7H6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'};
+const kp=(i,c,l,v)=>`<div class="card"><span class="kic" style="background:${c}22;color:${c}">${ico(i,22)}</span><div><span class="mut" style="font-size:13px">${l}</span><b>${v}</b></div></div>`;
+const tone=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return`linear-gradient(135deg,hsl(${h} 70% 55%),hsl(${(h+40)%360} 70% 45%))`};
+const ico=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">${P[n]}</svg>`;
+const K="nexora_v1";
+const def={done:false,u:{},st:{name:"",slug:"",cat:"Mode",desc:"",wa:"",cur:"FCFA",color:"#2563EB",deliv:"Pointe-Noire"},prods:[],orders:[],n:0};
+let S=def;
+try{const r=localStorage.getItem(K);if(r)S=Object.assign({},def,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const vis=p=>esc(p.emoji||(p.name||"?").trim().charAt(0).toUpperCase());
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" "+S.st.cur;
+const slugify=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+let step=1,tab="vue",q="",editing=null;
+
+function route(){const h=location.hash.slice(1)||"accueil";
+ if((h==="dashboard")&&!S.done){location.hash="onboarding";return}
+ ({accueil:landing,onboarding:onboard,dashboard:dash,boutique:shop}[h]||landing)();scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- LANDING ---------- */
+function landing(){$("#app").innerHTML=`
+<header class="hdr"><div class="w"><a class="logo" href="#accueil">${ico("cart",32)}<span>NEXORA<small>STORES</small></span></a>
+<div style="display:flex;gap:8px"><a class="btn g s" href="#${S.done?"dashboard":"onboarding"}">${S.done?"Mon espace":"Se connecter"}</a><a class="btn v s" href="#${S.done?"dashboard":"onboarding"}">Créer ma boutique</a></div></div></header>
+<div class="hero"><div class="w"><div><span class="pill">Sans programmation · Commandes WhatsApp</span>
+<h1 style="margin-top:14px">Ta boutique en ligne.<em>Ton business.</em><u>Ton succès.</u></h1>
+<p>Crée, personnalise et développe ta boutique en ligne sans coder. Tes clients commandent, tu reçois tout sur WhatsApp.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn v" style="padding:14px 22px" href="#${S.done?"dashboard":"onboarding"}">Créer ma boutique gratuitement</a><a class="btn g" style="padding:14px 22px" href="#boutique">Voir la démo</a></div></div>
+<div class="mock"><div class="b2"><i></i><i></i><i></i></div><div class="bn"><b style="font-size:22px">Mode Élégante</b><div style="font-size:12px;opacity:.8">Style · Confiance · Élégance</div></div><div class="tl"><i></i><i></i><i></i><i></i></div><div class="wab">${ico("chat",18)} Commandes via WhatsApp</div></div></div>
+<div class="w" style="display:block"><div class="strip">${[["phone","Pensé mobile","iPhone et Android"],["shield","Données protégées","Séparées par vendeur"],["chat","Commandes WhatsApp","Message prérempli"],["chart","Statistiques","Ventes en un coup d’œil"]].map(a=>`<div><span class="ic" style="margin:0">${ico(a[0],22)}</span><span><b>${a[1]}</b>${a[2]}</span></div>`).join("")}</div></div></div>
+<section class="s"><div class="w"><h2>Comment ça marche</h2><div class="grid">
+${[["1","Inscris-toi","Renseigne ton profil en 1 minute."],["2","Crée ta boutique","Nom, produits, couleurs et numéro WhatsApp."],["3","Partage ton lien","Tes clients commandent, tu reçois tout sur WhatsApp."]].map(a=>`<div class="card"><span class="pill">Étape ${a[0]}</span><h3 style="margin:10px 0 4px">${a[1]}</h3><p class="mut">${a[2]}</p></div>`).join("")}</div></div></section>
+<section class="s" style="background:var(--card)"><div class="w"><h2>Tout pour vendre</h2><div class="grid">
+${[["box","Produits illimités","Prix, promos, stocks, variantes."],["brush","Personnalisation","Couleurs, bannière, présentation."],["chat","Commandes WhatsApp","Message prérempli, commande enregistrée avant."],["chart","Statistiques","Ventes, clients, commandes en un coup d’œil."],["phone","Mobile first","Pensé pour iPhone et Android."],["shield","Sécurisé","Données séparées entre vendeurs."]].map(a=>`<div class="card"><div class="ic">${ico(a[0],22)}</div><h3>${a[1]}</h3><p class="mut">${a[2]}</p></div>`).join("")}</div></div></section>
+<section class="s"><div class="w"><h2>Tarifs</h2><div class="grid">
+<div class="card"><h3>Gratuit</h3><div class="price">0 FCFA</div><p class="mut" style="margin-bottom:12px">1 boutique, 20 produits</p><a class="btn g" style="width:100%" href="#${S.done?"dashboard":"onboarding"}">Commencer gratuitement</a></div>
+<div class="card" style="border-color:var(--vio)"><span class="pill">Populaire</span><h3>Pro</h3><div class="price">5 000 FCFA<small class="mut" style="font-size:14px">/mois</small></div><p class="mut" style="margin-bottom:12px">Produits illimités, thèmes premium</p><button class="btn v" style="width:100%" onclick="buy('Pro')">Payer Pro</button></div>
+<div class="card"><h3>Business</h3><div class="price">15 000 FCFA<small class="mut" style="font-size:14px">/mois</small></div><p class="mut" style="margin-bottom:12px">Domaine personnalisé, équipe</p><button class="btn v" style="width:100%" onclick="buy('Business')">Payer Business</button></div></div></div></section>
+<section class="s" style="background:var(--card)"><div class="w" style="max-width:700px"><h2>FAQ</h2>
+<details><summary>Dois-je savoir programmer ?</summary><p class="mut">Non, tout se fait avec des formulaires simples.</p></details>
+<details><summary>Comment je reçois les commandes ?</summary><p class="mut">Chaque commande est enregistrée, puis WhatsApp s’ouvre avec un message prérempli vers ton numéro.</p></details>
+<details><summary>Puis-je utiliser mon téléphone ?</summary><p class="mut">Oui, la plateforme est conçue pour smartphone.</p></details></div></section>
+<footer style="background:var(--nav);color:#98A2B3;text-align:center;padding:26px 18px;font-size:14px">© 2026 NEXORA STORES · Fait pour les vendeurs du Congo et d’ailleurs</footer>`}
+
+/* ---------- ONBOARDING ---------- */
+function onboard(){
+ const st=S.st,u=S.u;
+ const pages={
+ 1:`<h2>Bienvenue</h2><p class="mut">Parlons un peu de toi.</p>
+ <label>Prénom<input id="f_fn" value="${esc(u.fn)}"></label><label>Nom<input id="f_ln" value="${esc(u.ln)}"></label>
+ <label>Pays<input id="f_pay" value="${esc(u.pay||"Congo-Brazzaville")}"></label>`,
+ 2:`<h2>Ta boutique</h2><label>Nom de la boutique<input id="f_name" value="${esc(st.name)}" placeholder="Ex. Chez Mireille"></label>
+ <label>Identifiant URL<input id="f_slug" value="${esc(st.slug)}" placeholder="chez-mireille"></label>
+ <label>Catégorie<select id="f_cat">${["Mode","Beauté","Alimentation","Électronique","Maison","Autre"].map(c=>`<option ${c==st.cat?"selected":""}>${c}</option>`).join("")}</select></label>
+ <label>Description<textarea id="f_desc" rows="3">${esc(st.desc)}</textarea></label>`,
+ 3:`<h2>Configuration des ventes</h2><label>Numéro WhatsApp (avec indicatif)<input id="f_wa" inputmode="tel" value="${esc(st.wa)}" placeholder="242061234567"></label>
+ <label>Devise<select id="f_cur">${["FCFA","EUR","USD"].map(c=>`<option ${c==st.cur?"selected":""}>${c}</option>`).join("")}</select></label>
+ <label>Zones de livraison<input id="f_deliv" value="${esc(st.deliv)}"></label>`};
+ $("#app").innerHTML=`<div class="ob"><div class="card"><span class="mut" style="font-size:13px">Étape ${step} sur 3</span><div class="bar"><i style="width:${step*33.3}%"></i></div>${pages[step]}
+ <div class="row">${step>1?`<button class="btn g" id="prev">Précédent</button>`:""}<button class="btn v" id="next">${step==3?"Terminer":"Suivant"}</button></div></div></div>`;
+ const v=id=>($("#"+id)||{}).value||"";
+ if(step==2)$("#f_name").oninput=e=>{$("#f_slug").value=slugify(e.target.value)};
+ function keep(){if(step==1)S.u={fn:v("f_fn").trim(),ln:v("f_ln").trim(),pay:v("f_pay")};
+  if(step==2)Object.assign(S.st,{name:v("f_name").trim(),slug:slugify(v("f_slug")),cat:v("f_cat"),desc:v("f_desc")});
+  if(step==3)Object.assign(S.st,{wa:v("f_wa").replace(/\D/g,""),cur:v("f_cur"),deliv:v("f_deliv")});save()}
+ if($("#prev"))$("#prev").onclick=()=>{keep();step--;onboard()};
+ $("#next").onclick=()=>{keep();
+  if(step==1&&!S.u.fn)return toast("Indique ton prénom");
+  if(step==2&&(!S.st.name||!S.st.slug))return toast("Nom et identifiant requis");
+  if(step==3&&S.st.wa.length<8)return toast("Numéro WhatsApp invalide");
+  if(step<3){step++;onboard();return}
+  S.done=true;save();
+  $("#app").innerHTML=`<div class="ob"><div class="card" style="text-align:center"><div style="width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:#25D3661f;color:#16a34a;display:grid;place-items:center">${ico("check",32)}</div><h2>Félicitations ${esc(S.u.fn)} !</h2><p class="mut" style="margin:8px 0 18px">Ta boutique « ${esc(S.st.name)} » est prête.</p><a class="btn v" href="#dashboard">Accéder à ma boutique</a></div></div>`}}
+
+/* ---------- DASHBOARD ---------- */
+function dash(){
+ const tabs=[["vue","Accueil","home"],["prod","Produits","box"],["cmd","Commandes","list"],["perso","Ma boutique","store"],["abo","Abonnement","card"]];
+ $("#app").innerHTML=`<div class="app"><nav class="side"><div class="logo" style="padding:4px 12px 16px;color:#fff">${ico("cart",30)}<span>NEXORA<small>STORES</small></span></div>
+ ${tabs.map(t=>`<a class="${tab==t[0]?"on":""}" data-t="${t[0]}">${ico(t[2])}<span>${t[1]}</span></a>`).join("")}
+ <a href="#boutique">${ico("eye")}<span>Ma boutique en ligne</span></a><div class="plan"><b>Plan ${S.sub?S.sub.plan.replace(/^./,c=>c.toUpperCase()):"Gratuit"}</b>${S.sub?"Renouvelle quand tu veux":"Passe à Pro pour tout débloquer"}<button class="btn s" onclick="tab='abo';abPlan='Pro';dash()">${S.sub?"Renouveler":"Passer à Pro"}</button></div><a id="out">${ico("reset")}<span>Réinitialiser</span></a></nav><main class="main" id="m"></main></div>`;
+ document.querySelectorAll("[data-t]").forEach(a=>a.onclick=()=>{tab=a.dataset.t;editing=null;dash()});
+ $("#out").onclick=()=>{S=JSON.parse(JSON.stringify(def));save();step=1;location.hash="accueil"};
+ ({vue:vVue,prod:vProd,cmd:vCmd,perso:vPerso,abo:vAbo}[tab])();}
+
+function vVue(){
+ const o=S.orders,ok=o.filter(x=>x.status!=="annulée"),ca=ok.reduce((a,x)=>a+x.total,0);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:d.toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),k:d.toDateString()}});
+ const vals=days.map(d=>o.filter(x=>new Date(x.date).toDateString()==d.k).length),mx=Math.max(1,...vals);
+ $("#m").innerHTML=`<div class="top"><div><h2>Bonjour, ${esc(S.u.fn)}</h2><p class="mut">${esc(S.st.name)}</p></div><div class="av">${esc((S.u.fn||"?")[0].toUpperCase())}</div></div>
+ <div class="kpi">${kp("cart","#2563EB","Total commandes",o.length)}${kp("card","#16A34A","Chiffre déclaré",`<span style="font-size:18px">${money(ca)}</span>`)}${kp("clock","#F59E0B","En attente",o.filter(x=>x.status=="en attente").length)}${kp("box","#7C3AED","Produits actifs",S.prods.filter(p=>p.pub).length)}</div>
+ <div class="card" style="margin-top:14px;padding-bottom:34px"><h3>Commandes sur 7 jours</h3><div class="chart">${vals.map((v,i)=>`<div style="height:${v/mx*100}%"><span>${days[i].l}</span></div>`).join("")}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Dernières commandes</h3>${o.length?o.slice(-4).reverse().map(x=>`<div class="item"><div style="flex:1"><b>${x.id}</b> · ${esc(x.cust)}<div class="mut" style="font-size:13px">${x.status}</div></div><b>${money(x.total)}</b></div>`).join(""):`<div class="empty">Aucune commande pour l’instant. Partage ton lien de boutique !</div>`}</div>`}
+
+function vProd(){
+ if(editing!==null){const p=editing==="new"?{name:"",price:"",promo:"",stock:10,emoji:"",sizes:"",pub:true}:S.prods.find(x=>x.id===editing);
+  $("#m").innerHTML=`<h2>${editing=="new"?"Nouveau produit":"Modifier"}</h2><div class="card" style="margin-top:12px">
+  <label>Nom<input id="p_n" value="${esc(p.name)}"></label><label>Prix (${S.st.cur})<input id="p_p" type="number" inputmode="numeric" value="${p.price}"></label>
+  <label>Prix promotionnel (facultatif)<input id="p_pr" type="number" inputmode="numeric" value="${p.promo||""}"></label>
+  <label>Stock<input id="p_s" type="number" value="${p.stock}"></label><label>Emoji (facultatif)<input id="p_e" value="${esc(p.emoji)}"></label>
+  <label>Variantes (ex. S, M, L)<input id="p_v" value="${esc(p.sizes)}"></label>
+  <label><input type="checkbox" id="p_pub" style="width:auto" ${p.pub?"checked":""}> Publié</label>
+  <div class="row"><button class="btn g" id="c">Annuler</button><button class="btn" id="ok">Enregistrer</button></div></div>`;
+  $("#c").onclick=()=>{editing=null;vProd()};
+  $("#ok").onclick=()=>{const d={name:$("#p_n").value.trim(),price:+$("#p_p").value,promo:+$("#p_pr").value||0,stock:+$("#p_s").value,emoji:$("#p_e").value.trim(),sizes:$("#p_v").value,pub:$("#p_pub").checked};
+   if(!d.name||d.price<=0)return toast("Nom et prix requis");
+   if(editing=="new")S.prods.push({id:"p"+Date.now(),...d});else Object.assign(p,d);save();editing=null;vProd()};return}
+ const l=S.prods.filter(p=>p.name.toLowerCase().includes(q));
+ $("#m").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Produits</h2><p class="mut">Gère ton catalogue en toute simplicité</p></div><button class="btn" id="add">+ Ajouter un produit</button></div><div class="kpi" style="margin-top:14px">${kp("box","#2563EB","Total produits",S.prods.length)}${kp("check","#16A34A","Produits publiés",S.prods.filter(p=>p.pub).length)}${kp("clock","#F59E0B","En pause",S.prods.filter(p=>!p.pub).length)}${kp("list","#7C3AED","Stock total",S.prods.reduce((a,p)=>a+(+p.stock||0),0))}</div>
+ <input id="q" placeholder="Rechercher…" value="${esc(q)}" style="margin:14px 0"><div class="pgrid">
+ ${l.length?l.map(p=>`<div class="card pcd"><div class="pimg" style="background:${tone(p.name)}">${vis(p)}<span class="bdg ${p.stock<1?"r":p.promo||!p.pub?"o":""}">${p.stock<1?"En rupture":p.promo?"Promo -"+Math.round((1-p.promo/p.price)*100)+"%":p.pub?"En stock":"Brouillon"}</span></div><div class="pbody"><b>${esc(p.name)}</b><div><b style="color:var(--pri)">${money(p.promo||p.price)}</b> ${p.promo?`<s class="mut" style="font-size:12px">${money(p.price)}</s>`:""}</div><span class="stk ${p.stock<1?"r":""}">${p.stock} en stock</span>
+ <div class="pacts"><button class="btn g s" data-e="${p.id}">Modifier</button><button class="btn g s" data-pub="${p.id}">${p.pub?"Pause":"Publier"}</button><button class="btn g s" style="color:#D92D20" aria-label="Supprimer" data-x="${p.id}">${ico("trash",15)}</button></div></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">Aucun produit. Ajoute ton premier article pour ouvrir ta boutique.</div>`}</div>`;
+ $("#add").onclick=()=>{editing="new";vProd()};
+ $("#q").oninput=e=>{q=e.target.value.toLowerCase();const c=e.target.selectionStart;vProd();$("#q").focus();$("#q").setSelectionRange(c,c)};
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{editing=b.dataset.e;vProd()});
+ document.querySelectorAll("[data-pub]").forEach(b=>b.onclick=()=>{const p=S.prods.find(x=>x.id==b.dataset.pub);p.pub=!p.pub;save();vProd()});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.prods=S.prods.filter(x=>x.id!=b.dataset.x);save();vProd()})}
+
+function vCmd(){
+ const wa=o=>"https://wa.me/"+o.phone.replace(/\D/g,"")+"?text="+encodeURIComponent("Bonjour "+o.cust+", concernant votre commande "+o.id+" : statut "+o.status+".");
+ $("#m").innerHTML=`<h2>Commandes</h2><div class="card" style="margin-top:12px">${S.orders.length?S.orders.slice().reverse().map(o=>`<div class="item" style="flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${o.id}</b> · ${esc(o.cust)}<div class="mut" style="font-size:13px">${o.items.map(i=>i.q+"× "+esc(i.name)+(i.v?" ("+esc(i.v)+")":"")).join(", ")}<br>${esc(o.addr)} · ${new Date(o.date).toLocaleDateString("fr-FR")}</div></div>
+ <b>${money(o.total)}</b><select data-o="${o.id}" style="width:auto">${["en attente","confirmée","préparée","expédiée","livrée","annulée"].map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select><a class="btn wa s" target="_blank" rel="noopener" href="${wa(o)}">WhatsApp</a></div>`).join(""):`<div class="empty">Les commandes de ta boutique apparaîtront ici.</div>`}</div>`;
+ document.querySelectorAll("[data-o]").forEach(s=>s.onchange=()=>{S.orders.find(o=>o.id==s.dataset.o).status=s.value;save();toast("Statut mis à jour")})}
+
+function vPerso(){const st=S.st;
+ $("#m").innerHTML=`<h2>Ma boutique</h2><div class="card" style="margin-top:12px"><label>Nom<input id="s_n" value="${esc(st.name)}"></label><label>Description<textarea id="s_d" rows="3">${esc(st.desc)}</textarea></label>
+ <label>Couleur principale<input id="s_c" type="color" value="${st.color}" style="height:46px;padding:4px"></label><label>WhatsApp<input id="s_w" value="${esc(st.wa)}"></label>
+ <p class="mut" style="margin-top:12px;font-size:13px">Adresse : nexora.com/store/${esc(st.slug)}</p>
+ <div class="row"><button class="btn" id="ok">Publier</button><a class="btn g" href="#boutique">Aperçu</a></div></div>`;
+ $("#ok").onclick=()=>{Object.assign(S.st,{name:$("#s_n").value,desc:$("#s_d").value,color:$("#s_c").value,wa:$("#s_w").value.replace(/\D/g,"")});save();toast("Boutique publiée")}}
+
+/* ---------- ABONNEMENT (interface de paiement, sans agrégateur) ---------- */
+let abPlan=null,abPer="mois",abMeth="mtn";
+function buy(p){abPlan=p;tab="abo";location.hash=S.done?"dashboard":"onboarding"}
+const fcfa=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+const PLANS=[["Gratuit",0,"1 boutique · 20 produits"],["Pro",5000,"Produits illimités · thèmes premium"],["Business",15000,"Domaine personnalisé · équipe"]];
+const luhn=s=>{let t=0,d=false;for(let i=s.length-1;i>=0;i--){let n=+s[i];if(d){n*=2;if(n>9)n-=9}t+=n;d=!d}return t%10===0};
+function vAbo(){
+ const cur=(S.sub||{}).plan||"Gratuit",tot=p=>abPer=="an"?p*10:p;
+ if(!abPlan){
+  $("#m").innerHTML=`<h2>Abonnement</h2><p class="mut" style="margin:4px 0 12px">Plan actuel : <b>${cur}</b></p>
+  <div class="row" style="margin:0 0 14px"><button class="btn ${abPer=="mois"?"":"g"}" data-per="mois">Mensuel</button><button class="btn ${abPer=="an"?"":"g"}" data-per="an">Annuel · 2 mois offerts</button></div>
+  <div class="grid">${PLANS.map(p=>`<div class="card" style="${p[0]==cur?"border-color:var(--vio)":""}"><h3>${p[0]} ${p[0]==cur?'<span class="pill">Actuel</span>':""}</h3><div class="price">${fcfa(tot(p[1]))}</div><p class="mut" style="margin-bottom:12px">${p[1]?"par "+(abPer=="an"?"an":"mois"):"pour toujours"} · ${p[2]}</p>
+  ${p[1]&&p[0]!=cur?`<button class="btn v" style="width:100%" data-pl="${p[0]}">Payer ${p[0]}</button>`:`<button class="btn g" style="width:100%" disabled>${p[0]==cur?"Plan en cours":"Inclus"}</button>`}</div>`).join("")}</div>
+  <div class="card" style="margin-top:14px"><h3>Historique</h3>${(S.inv||[]).length?S.inv.slice().reverse().map(i=>`<div class="item"><div style="flex:1">${i.plan} · ${i.per=="an"?"annuel":"mensuel"}<div class="mut" style="font-size:13px">${new Date(i.date).toLocaleDateString("fr-FR")} · ${i.meth} · test</div></div><b>${fcfa(i.amount)}</b></div>`).join(""):'<div class="empty">Aucun paiement pour l’instant.</div>'}</div>`;
+  document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{abPer=b.dataset.per;vAbo()});
+  document.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{abPlan=b.dataset.pl;vAbo()});return}
+ const pl=PLANS.find(p=>p[0]==abPlan),amount=tot(pl[1]);
+ const M=[["mtn","MTN Mobile Money"],["airtel","Airtel Money"],["card","Carte bancaire"]];
+ $("#m").innerHTML=`<button class="btn g s" id="back">← Retour aux plans</button><h2 style="margin-top:12px">Paiement</h2>
+ <div class="card" style="margin:12px 0;border-color:var(--vio)"><div style="display:flex;justify-content:space-between"><span>Plan ${pl[0]} · ${abPer=="an"?"annuel":"mensuel"}</span><b>${fcfa(amount)}</b></div></div>
+ <div class="card" style="background:#F7900922;border-color:#F79009;margin-bottom:12px;font-size:14px"><b>Mode démonstration</b> : aucun agrégateur n’est connecté et rien n’est débité. Ne saisis pas de vraie carte. Les données saisies ne sont pas enregistrées.</div>
+ <div class="card"><label style="margin-top:0">Moyen de paiement</label>
+ ${M.map(m=>`<label style="display:flex;gap:10px;align-items:center;border:1px solid ${abMeth==m[0]?"var(--pri)":"var(--line)"};border-radius:12px;padding:12px;font-weight:500;cursor:pointer"><input type="radio" name="meth" value="${m[0]}" style="width:auto;margin:0" ${abMeth==m[0]?"checked":""}>${m[1]}</label>`).join("")}
+ <div id="fm" ${abMeth=="card"?"hidden":""}><label>Numéro Mobile Money<input id="a_tel" inputmode="tel" placeholder="06 123 45 67" autocomplete="tel"></label><p class="mut" style="font-size:12px;margin-top:6px">Plus tard, une demande de confirmation sera envoyée sur ce numéro.</p></div>
+ <div id="fc" ${abMeth=="card"?"":"hidden"}><label>Nom du titulaire<input id="a_nom" autocomplete="cc-name"></label><label>Numéro de carte<input id="a_num" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23" autocomplete="cc-number"></label>
+  <div class="row" style="margin-top:0"><label>Expiration<input id="a_exp" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp"></label><label>CVC<input id="a_cvc" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc"></label></div></div>
+ <label>E-mail pour le reçu<input id="a_mail" type="email" autocomplete="email"></label>
+ <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="a_cgv" style="width:auto;margin:0"> J’accepte les conditions d’utilisation</label>
+ <button class="btn wa" id="pay" style="width:100%;margin-top:16px">Payer ${fcfa(amount)}</button></div>`;
+ $("#back").onclick=()=>{abPlan=null;vAbo()};
+ document.querySelectorAll("[name=meth]").forEach(r=>r.onchange=()=>{abMeth=r.value;vAbo()});
+ $("#a_num").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,19).replace(/(.{4})/g,"$1 ").trim()};
+ $("#a_exp").oninput=e=>{let d=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=d.length>2?d.slice(0,2)+"/"+d.slice(2):d};
+ $("#pay").onclick=()=>{
+  const v=id=>$("#"+id).value.trim();
+  if(abMeth=="card"){
+   const n=v("a_num").replace(/\s/g,""),[mm,yy]=v("a_exp").split("/"),now=new Date();
+   if(v("a_nom").length<2)return toast("Nom du titulaire requis");
+   if(n.length<13||!luhn(n))return toast("Numéro de carte invalide");
+   if(!(+mm>=1&&+mm<=12)||!yy||yy.length<2||new Date(2000+ +yy,+mm,1)<=now)return toast("Date d’expiration invalide");
+   if(!/^\d{3,4}$/.test(v("a_cvc")))return toast("CVC invalide");
+  }else if(v("a_tel").replace(/\D/g,"").length<8)return toast("Numéro Mobile Money invalide");
+  if(!/^\S+@\S+\.\S+$/.test(v("a_mail")))return toast("E-mail invalide");
+  if(!$("#a_cgv").checked)return toast("Accepte les conditions");
+  $("#pay").disabled=true;$("#pay").textContent="Traitement en cours…";
+  setTimeout(()=>{const meth=M.find(m=>m[0]==abMeth)[1];
+   S.sub={plan:abPlan,per:abPer,date:Date.now()};S.inv=(S.inv||[]).concat([{plan:abPlan,per:abPer,date:Date.now(),amount,meth}]);save();
+   abPlan=null;toast("Paiement simulé : plan activé");vAbo()},1300)}}
+
+/* ---------- BOUTIQUE PUBLIQUE ---------- */
+function shop(){
+ const st=S.st,l=S.prods.filter(p=>p.pub&&p.name.toLowerCase().includes(q));
+ $("#app").innerHTML=`<div class="hdr" style="background:${st.color};color:#fff;backdrop-filter:none"><div class="w"><b>${esc(st.name||"Ma boutique")}</b><a class="btn g s" style="color:#fff;border-color:#fff6" href="#${S.done?"dashboard":"accueil"}">← Espace vendeur</a></div></div>
+ <div class="ban" style="background:linear-gradient(135deg,${st.color},#7C3AED)"><h1 style="font-size:28px">${esc(st.name)}</h1><p style="opacity:.9;margin-top:6px">${esc(st.desc||st.cat)}</p></div>
+ <div class="w" style="padding-top:16px;padding-bottom:40px"><input id="q" placeholder="Rechercher un produit…" value="${esc(q)}" style="margin-bottom:14px">
+ ${l.length?`<div class="pg">${l.map(p=>`<div class="card" data-p="${p.id}"><div class="em">${vis(p)}</div><b style="display:block;margin-top:8px">${esc(p.name)}</b>
+ <div>${p.promo?`<s class="mut" style="font-size:13px">${money(p.price)}</s> `:""}<b style="color:${st.color}">${money(p.promo||p.price)}</b></div></div>`).join("")}</div>`:`<div class="empty">Aucun produit publié pour l’instant.</div>`}</div>`;
+ $("#q").oninput=e=>{q=e.target.value.toLowerCase();const c=e.target.selectionStart;shop();$("#q").focus();$("#q").setSelectionRange(c,c)};
+ document.querySelectorAll("[data-p]").forEach(c=>c.onclick=()=>order(S.prods.find(p=>p.id==c.dataset.p)))}
+
+function order(p){
+ const sizes=p.sizes.split(",").map(s=>s.trim()).filter(Boolean),m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between"><h3>${esc(p.name)}</h3><button class="btn g s" id="x">✕</button></div>
+ <p><b style="color:${S.st.color}">${money(p.promo||p.price)}</b> <span class="mut">· ${p.stock} en stock</span></p>
+ ${sizes.length?`<label>Variante<select id="o_v">${sizes.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>`:""}
+ <label>Quantité<input id="o_q" type="number" min="1" max="${p.stock}" value="1"></label>
+ <label>Votre nom<input id="o_n"></label><label>Téléphone<input id="o_t" inputmode="tel" placeholder="+242…"></label><label>Adresse de livraison<input id="o_a" placeholder="${esc(S.st.deliv)}"></label>
+ <div class="row"><button class="btn wa" id="go">Commander sur WhatsApp</button></div><div id="fb"></div></div>`;
+ document.body.appendChild(m);$("#x").onclick=()=>m.remove();
+ $("#go").onclick=()=>{
+  const q=Math.floor(+$("#o_q").value),n=$("#o_n").value.trim(),t=$("#o_t").value.trim(),a=$("#o_a").value.trim(),v=sizes.length?$("#o_v").value:"";
+  if(!(q>=1)||q>p.stock)return toast("Quantité invalide");if(!n||t.replace(/\D/g,"").length<8||!a)return toast("Complète tous les champs");
+  const fresh=S.prods.find(x=>x.id==p.id),unit=fresh.promo||fresh.price;
+  S.n++;const id="#NX-"+String(S.n).padStart(4,"0");
+  const o={id,cust:n,phone:t,addr:a,items:[{name:fresh.name,q,v,price:unit}],total:unit*q,status:"en attente",date:Date.now()};
+  fresh.stock-=q;S.orders.push(o);save();
+  const msg=`Bonjour, je souhaite confirmer ma commande.\n\nCommande : ${id}\n\nProduit : ${fresh.name}${v?" ("+v+")":""}\nQuantité : ${q}\nPrix : ${money(unit)}\nTotal : ${money(o.total)}\n\nClient : ${n}\nTéléphone : ${t}\nLivraison : ${a}\n\nMerci de confirmer ma commande.`;
+  const url="https://wa.me/"+S.st.wa+"?text="+encodeURIComponent(msg);
+  $("#go").remove();$("#fb").innerHTML=`<p style="margin:14px 0 8px">Commande ${id} enregistrée.</p><a class="btn wa" target="_blank" rel="noopener" href="${url}" style="width:100%">Ouvrir WhatsApp</a><p class="mut" style="font-size:12px;margin-top:8px;text-align:center">Si WhatsApp ne s’ouvre pas, touche ce bouton.</p>`}}
+
+route();
+</script>
+</body>
+</html>
